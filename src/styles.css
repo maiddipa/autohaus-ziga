@@ -30,7 +30,7 @@ body{background:#f4f7fa;color:#101d2b;font-family:Arial,Helvetica,sans-serif}
 .button-blue:hover{background:#087eae}
 .button-dark{background:#0b1726;color:white}
 .hero{height:390px;min-height:390px;max-height:520px;background:#101d2b;position:relative;overflow:hidden}
-.hero-photo{position:absolute;inset:0;background-image:url('https://image-cdn.hypb.st/https%3A%2F%2Fhypebeast.com%2Fimage%2F2022%2F01%2F2008-alfa-romeo-8c-competizione-bring-a-trailer-auction-italian-modern-classic-supercar-0.jpg?cbr=1&fit=max&q=90&w=1600');background-size:cover;background-position:center 57%;transform:none}
+.hero-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=85');background-size:cover;background-position:center 57%;transform:none}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,29,.94) 0%,rgba(7,17,29,.82) 37%,rgba(7,17,29,.34) 67%,rgba(7,17,29,.08) 100%)}
 .hero-copy{position:relative;z-index:1;padding:47px 4.2%;max-width:700px}
 .hero-kicker{font-size:10px;letter-spacing:2.5px;color:#65d0f5;font-weight:800}
