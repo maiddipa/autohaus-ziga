@@ -38,6 +38,18 @@
       <article class="feature-card" id="werkstatt"><img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=900&q=85" alt="Mechaniker bei der Fahrzeugreparatur"><div class="feature-body"><div class="feature-icon">🔧</div><h3>Werkstatt</h3><p>Reparatur, Diagnose und professioneller Service.</p><button class="feature-link" (click)="scrollTo('buchungen')">Werkstatttermin buchen <b>→</b></button></div></article>
       <article class="feature-card" id="ueber-uns"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Persönliche Beratung"><div class="feature-body"><div class="feature-icon">♧</div><h3>Über uns</h3><p>Lernen Sie unser Team und unsere Leistungen kennen.</p><button class="feature-link" (click)="scrollTo('kontakt')">Mehr über uns <b>→</b></button></div></article>
     </div>
+    <div class="parts-search-panel">
+      <h3>Autoteile nach Fahrzeugmarke finden</h3>
+      <p>Marke oder Teilenummer eingeben, um passende eingepflegte Teile zu finden.</p>
+      <div class="parts-search-fields">
+        <input type="search" [(ngModel)]="partsMake" placeholder="z. B. BMW, Volkswagen, Audi …" aria-label="Fahrzeugmarke">
+        <input type="search" [(ngModel)]="partsQuery" placeholder="Teil oder Teilenummer …" aria-label="Teil oder Teilenummer">
+      </div>
+      <div class="parts-search-results">
+        <article *ngFor="let part of filteredParts"><strong>{{part.name}}</strong><span *ngIf="part.sku"> · {{part.sku}}</span><p>{{part.description}}</p><small>{{part.stockQuantity > 0 ? 'Auf Lager' : 'Auf Anfrage'}} · {{part.price | number:'1.2-2'}} {{part.currency || '€'}}</small></article>
+        <p *ngIf="filteredParts.length === 0">Keine passenden Teile gefunden. Senden Sie uns eine Anfrage.</p>
+      </div>
+    </div>
   </section>
 
   <section class="booking-section" id="buchungen"><div class="section-wrap">
@@ -94,7 +106,22 @@
     <div class="admin-heading"><div class="brand-mark">Z</div><div><div class="eyebrow">SAAS PORTAL</div><h1>Autohaus Verwaltung</h1><p>Anmeldung über das gemeinsame SaaS-System.</p></div></div>
     <p class="message error" *ngIf="error">{{error}}</p><p class="message success" *ngIf="notice">{{notice}}</p>
     <form class="login-card" *ngIf="!loggedIn" (ngSubmit)="login()"><h2>Mitarbeiter-Anmeldung</h2><p>Verwenden Sie das für Autovertrieb Ziga eingerichtete Benutzerkonto.</p><label>E-Mail-Adresse<input type="email" name="email" [(ngModel)]="email" autocomplete="username" required></label><label>Passwort<input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required></label><button class="button button-dark full-button" [disabled]="busy">{{busy ? 'Anmeldung...' : 'Anmelden'}} <span>↗</span></button></form>
-    <div class="login-card" *ngIf="loggedIn"><div class="logged-icon">✓</div><h2>Erfolgreich angemeldet.</h2><p>Die Authentifizierung nutzt die zentrale SaaS-API. Die Autohaus-Module werden nach Aktivierung der API angezeigt.</p><button class="button button-dark full-button" (click)="logout()">Abmelden</button></div>
+    <section class="admin-dashboard" *ngIf="loggedIn">
+      <div class="admin-dashboard-head"><div><div class="eyebrow">ADMINISTRATION</div><h2>{{adminIdentity?.name || 'Autohaus Ziga'}}</h2><p>Angemeldet als {{email || 'Company Admin'}}</p></div><button class="button button-dark" (click)="logout()">Abmelden</button></div>
+      <p class="message error" *ngIf="adminError">{{adminError}}</p>
+      <div class="admin-tabs">
+        <button (click)="adminTab='overview'">Übersicht</button><button (click)="adminTab='vehicles'">Fahrzeuge ({{adminVehicles.length}})</button><button (click)="adminTab='parts'">Autoteile ({{adminParts.length}})</button><button (click)="adminTab='bookings'">Termine ({{adminBookings.length}})</button><button (click)="adminTab='inquiries'">Anfragen ({{adminInquiries.length}})</button>
+      </div>
+      <p *ngIf="adminLoading">Daten werden geladen …</p>
+      <div class="admin-stats" *ngIf="adminTab==='overview'">
+        <article><strong>{{adminVehicles.length}}</strong><span>Fahrzeuge</span></article><article><strong>{{adminParts.length}}</strong><span>Autoteile</span></article><article><strong>{{adminBookings.length}}</strong><span>Termine</span></article><article><strong>{{adminInquiries.length}}</strong><span>Kundenanfragen</span></article>
+      </div>
+      <div *ngIf="adminTab==='vehicles'" class="admin-data-list"><h3>Fahrzeuge</h3><article *ngFor="let v of adminVehicles"><strong>{{v.title}}</strong><span>{{v.make}} {{v.model}} · {{v.year}} · {{v.price}} {{v.currency}}</span><small>{{v.isPublished ? 'Veröffentlicht' : 'Entwurf'}}</small></article><p *ngIf="!adminVehicles.length">Noch keine Fahrzeuge eingetragen.</p></div>
+      <div *ngIf="adminTab==='parts'" class="admin-data-list"><h3>Autoteile</h3><article *ngFor="let p of adminParts"><strong>{{p.name}}</strong><span>{{p.sku}} · {{p.price}} {{p.currency}} · Bestand: {{p.stockQuantity}}</span><small>{{p.description}}</small></article><p *ngIf="!adminParts.length">Noch keine Teile eingetragen.</p></div>
+      <div *ngIf="adminTab==='bookings'" class="admin-data-list"><h3>Termine</h3><article *ngFor="let b of adminBookings"><strong>{{b.serviceName}} · {{b.customerName}}</strong><span>{{b.customerPhone}} · {{b.startUtc | date:'dd.MM.yyyy HH:mm'}}</span><small>Status: {{b.status}}</small><div class="admin-actions"><button (click)="setBookingStatus(b.id,'Confirmed')">Bestätigen</button><button (click)="setBookingStatus(b.id,'Completed')">Abschließen</button><button (click)="setBookingStatus(b.id,'Cancelled')">Stornieren</button></div></article><p *ngIf="!adminBookings.length">Keine Termine vorhanden.</p></div>
+      <div *ngIf="adminTab==='inquiries'" class="admin-data-list"><h3>Kundenanfragen</h3><article *ngFor="let q of adminInquiries"><strong>{{q.customerName}} · {{q.kind}}</strong><span>{{q.customerPhone}} · {{q.customerEmail}}</span><p>{{q.message}}</p><small>Status: {{q.status}}</small><div class="admin-actions"><button (click)="setInquiryStatus(q.id,'Contacted')">Kontaktiert</button><button (click)="setInquiryStatus(q.id,'Closed')">Schließen</button></div></article><p *ngIf="!adminInquiries.length">Keine Anfragen vorhanden.</p></div>
+      <button class="text-link" (click)="loadAdminData()">↻ Daten aktualisieren</button>
+    </section>
   </div>
 </main>
 <footer class="site-footer">
