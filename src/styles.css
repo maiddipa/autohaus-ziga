@@ -90,7 +90,7 @@ body{background:#f4f7fa;color:#101d2b;font-family:Arial,Helvetica,sans-serif}
 @media(max-width:390px){.feature-grid{grid-template-columns:1fr}.feature-card img{height:155px}.main-nav>a{padding:0 7px;font-size:10px}.contact-details{grid-template-columns:1fr}}
 
 /* Final dealership hero and booking form polish */
-.hero-photo{background-image:url('/assets/hero-ziga.webp'),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90')!important;background-size:cover!important;background-position:center 56%!important;transform:none!important}
+.hero-photo{background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3b/Alfa_Romeo_8C_Competizione_red.JPG')!important;background-size:cover!important;background-position:center 56%!important;transform:none!important}
 .hero-overlay{background:linear-gradient(90deg,rgba(7,17,29,.94) 0%,rgba(7,17,29,.83) 35%,rgba(7,17,29,.1) 75%)!important}
 .hero-copy{max-width:650px}
 .hero h1{color:#fff!important}
