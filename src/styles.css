@@ -59,8 +59,8 @@ body{background:#f4f7fa;color:#101d2b;font-family:Arial,Helvetica,sans-serif}
 .booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .booking-card{min-height:290px;position:relative;overflow:hidden;border-radius:8px;background:#0d1d2d;color:white;display:flex;align-items:stretch}
 .booking-photo{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.26}
-.workshop-booking .booking-photo{background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=80')}
-.test-booking .booking-photo{background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=80')}
+.workshop-booking .booking-photo{background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80')}
+.test-booking .booking-photo{background-image:url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1000&q=80')}
 .booking-content{position:relative;z-index:1;padding:26px 25px;width:100%;max-width:480px}
 .booking-icon{font-size:25px;color:#4ac6f1}
 .booking-content h3{font:800 23px Arial,sans-serif;margin:7px 0 10px}
