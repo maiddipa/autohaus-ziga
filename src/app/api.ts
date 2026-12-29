@@ -21,6 +21,7 @@ export class ApiService {
 
   get<T>(path: string): Observable<T> { return this.http.get<T>(path); }
   post<T>(path: string, body: unknown): Observable<T> { return this.http.post<T>(path, body); }
+  patch<T>(path: string, body: unknown): Observable<T> { return this.http.patch<T>(path, body); }
   login(email: string, password: string): Observable<{token:string;email:string;role:string;companyId:string|null}> {
     return this.http.post<{token:string;email:string;role:string;companyId:string|null}>('/api/auth/login', {email,password});
   }
