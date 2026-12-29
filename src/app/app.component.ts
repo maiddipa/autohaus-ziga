@@ -37,7 +37,7 @@ export class AppComponent implements AfterViewInit {
     "Mitarbeiter-Anmeldung": "Prijava zaposlenika", "Erfolgreich angemeldet.": "Uspješno ste prijavljeni.", "Abmelden": "Odjava", "Datum und Uhrzeit": "Datum i vrijeme", "Name": "Ime", "E-Mail (optional)": "E-mail (opcionalno)", "Nachricht (optional)": "Poruka (opcionalno)", "Der erste Termin ist immer ein Diagnosetermin.": "Prvi termin je uvijek dijagnostika.", "Wählen Sie den gewünschten Tag und die Uhrzeit.": "Odaberite željeni dan i vrijeme.", "Eine Probefahrt dauert 45 Minuten.": "Probna vožnja traje 45 minuta.", "Aktuell sind noch keine Fahrzeuge online. Bitte kontaktieren Sie uns telefonisch.": "Trenutno nema objavljenih vozila. Molimo kontaktirajte nas telefonom.", "Bitte wählen Sie Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.": "Odaberite datum i vrijeme te unesite ime i broj telefona.", "Bitte wählen Sie ein Fahrzeug, Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.": "Odaberite vozilo, datum i vrijeme te unesite ime i broj telefona.", "Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.": "Vaš zahtjev je poslan. Termin ćemo potvrditi telefonom.", "Wird gesendet …": "Slanje …", "Uhrzeit": "Vrijeme", "Bitte füllen Sie Name, Telefonnummer und Wunschtermin aus.": "Unesite ime, broj telefona i željeni termin.", "Bitte wählen Sie ein Fahrzeug, einen Termin und geben Sie Ihre Kontaktdaten ein.": "Odaberite vozilo i termin te unesite kontakt podatke.", "Ihre Anfrage wurde übermittelt. Wir melden uns zur Bestätigung.": "Vaš zahtjev je poslan. Javit ćemo se radi potvrde.", "Ihre Probefahrt-Anfrage wurde übermittelt. Wir melden uns zur Bestätigung.": "Vaš zahtjev za probnu vožnju je poslan. Javit ćemo se radi potvrde."
   };
 
-  ngAfterViewInit(): void { this.applyLanguage(); this.loadPublicData(); }
+  ngAfterViewInit(): void { this.applyLanguage(); this.loadPublicData(); if (this.loggedIn) this.loadAdminData(); }
   setLanguage(language: 'de' | 'bs'): void { this.language = language; this.applyLanguage(); }
   tr(bosnian: string): string { return this.language === 'de' ? (this.translations[bosnian] ?? bosnian) : bosnian; }
   private applyLanguage(): void {
@@ -95,6 +95,7 @@ export class AppComponent implements AfterViewInit {
   }
 
   loadPublicData(): void {
+    this.api.get<any[]>(`/api/public/${config.companySlug}/autohaus/parts`).subscribe({ next: items => this.parts = Array.isArray(items) ? items : [], error: () => this.parts = [] });
     this.api.get<any[]>(`/api/public/${config.companySlug}/autohaus/vehicles`).subscribe({
       next: items => this.vehicles = Array.isArray(items) ? items : [],
       error: () => this.vehicles = []
@@ -140,6 +141,12 @@ export class AppComponent implements AfterViewInit {
   }
 
   activeView: 'site' | 'admin' = 'site';
+  adminTab: 'overview' | 'vehicles' | 'parts' | 'bookings' | 'inquiries' = 'overview';
+  adminIdentity: any = null;
+  adminVehicles: any[] = []; adminParts: any[] = []; adminBookings: any[] = []; adminInquiries: any[] = [];
+  adminLoading = false; adminError = '';
+  parts: any[] = []; partsMake = ''; partsQuery = '';
+  get filteredParts(): any[] { const q = `${this.partsMake} ${this.partsQuery}`.trim().toLowerCase(); return this.parts.filter(p => !q || `${p.name} ${p.sku ?? ''} ${p.description ?? ''}`.toLowerCase().includes(q)); }
   loggedIn = this.api.isLoggedIn();
   email = '';
   password = '';
@@ -173,7 +180,7 @@ export class AppComponent implements AfterViewInit {
         this.api.setToken(result.token);
         this.loggedIn = true;
         this.password = '';
-        this.notice = this.tr('Prijava je uspješna. Autohaus moduli će biti dostupni nakon povezivanja Autohaus API-ja.');
+        this.notice = this.tr('Prijava je uspješna.'); this.adminTab = 'overview'; this.loadAdminData();
       },
       error: err => {
         this.busy = false;
@@ -181,6 +188,17 @@ export class AppComponent implements AfterViewInit {
       }
     });
   }
+
+  loadAdminData(): void {
+    this.adminLoading = true; this.adminError = '';
+    this.api.get<any>('/api/admin/autohaus/identity').subscribe({ next: x => this.adminIdentity = x, error: e => this.adminError = errorText(e) });
+    this.api.get<any[]>('/api/admin/autohaus/vehicles').subscribe({ next: x => this.adminVehicles = x ?? [], error: e => this.adminError = errorText(e) });
+    this.api.get<any[]>('/api/admin/autohaus/parts').subscribe({ next: x => this.adminParts = x ?? [], error: e => this.adminError = errorText(e) });
+    this.api.get<any[]>('/api/admin/autohaus/bookings').subscribe({ next: x => this.adminBookings = x ?? [], error: e => this.adminError = errorText(e), complete: () => this.adminLoading = false });
+    this.api.get<any[]>('/api/admin/autohaus/inquiries').subscribe({ next: x => this.adminInquiries = x ?? [], error: e => this.adminError = errorText(e) });
+  }
+  setBookingStatus(id: string, status: string): void { this.api.patch(`/api/admin/autohaus/bookings/${id}/status`, {status}).subscribe({ next: () => this.loadAdminData(), error: e => this.adminError = errorText(e) }); }
+  setInquiryStatus(id: string, status: string): void { this.api.patch(`/api/admin/autohaus/inquiries/${id}/status`, {status}).subscribe({ next: () => this.loadAdminData(), error: e => this.adminError = errorText(e) }); }
 
   logout(): void {
     this.api.clearToken();
