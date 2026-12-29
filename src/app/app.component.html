@@ -44,8 +44,6 @@
     <div class="section-heading"><span>ONLINE-SERVICE</span><h2>Einfach Termin vereinbaren.</h2><p>Wählen Sie den passenden Termin – wir kümmern uns um den Rest.</p></div>
     <p class="booking-feedback success" *ngIf="bookingNotice">{{bookingNotice}}</p>
     <p class="booking-feedback error" *ngIf="bookingError">{{bookingError}}</p>
-    <p class="booking-feedback success" *ngIf="bookingNotice">{{bookingNotice}}</p>
-    <p class="booking-feedback error" *ngIf="bookingError">{{bookingError}}</p>
     <div class="booking-grid">
       <article class="booking-card workshop-booking"><div class="booking-photo"></div>
         <form class="booking-content" (ngSubmit)="submitWorkshopBooking()">
