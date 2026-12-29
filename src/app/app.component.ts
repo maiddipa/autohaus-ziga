@@ -17,6 +17,7 @@ export class AppComponent implements AfterViewInit {
 
   ngAfterViewInit(): void { this.applyLanguage(); }
   setLanguage(language: 'de' | 'bs'): void { this.language = language; this.applyLanguage(); }
+  tr(bosnian: string): string { return this.language === 'de' ? (this.translations[bosnian] ?? bosnian) : bosnian; }
   private applyLanguage(): void {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     let node: Node | null;
@@ -62,13 +63,13 @@ export class AppComponent implements AfterViewInit {
       next: result => {
         this.busy = false;
         if (result.role !== 'CompanyAdmin') {
-          this.error = 'Ovaj korisnički račun nema administratorsku ulogu firme.';
+          this.error = this.tr('Ovaj korisnički račun nema administratorsku ulogu firme.');
           return;
         }
         this.api.setToken(result.token);
         this.loggedIn = true;
         this.password = '';
-        this.notice = 'Prijava je uspješna. Autohaus moduli će biti dostupni nakon povezivanja Autohaus API-ja.';
+        this.notice = this.tr('Prijava je uspješna. Autohaus moduli će biti dostupni nakon povezivanja Autohaus API-ja.');
       },
       error: err => {
         this.busy = false;
@@ -80,7 +81,7 @@ export class AppComponent implements AfterViewInit {
   logout(): void {
     this.api.clearToken();
     this.loggedIn = false;
-    this.notice = 'Odjavljeni ste.';
+    this.notice = this.tr('Odjavljeni ste.');
   }
 
   scrollTo(id: string): void {
