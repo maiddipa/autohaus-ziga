@@ -9,7 +9,7 @@
     <a href="#servis">Servis</a>
     <a href="#o-nama">O nama</a>
   </nav>
-  <div class="header-actions">
+  <div class="header-actions"><div class="language-switch" aria-label="Sprache / Jezik"><button type="button" [class.active]="language === 'de'" (click)="setLanguage('de')" aria-label="Deutsch">🇩🇪 DE</button><button type="button" [class.active]="language === 'bs'" (click)="setLanguage('bs')" aria-label="Bosanski">🇧🇦 BS</button></div>
     <button class="admin-link" (click)="openAdmin()">Prijava</button>
     <button class="button button-dark header-cta" (click)="scrollTo('kontakt')">Kontakt <span>↗</span></button>
   </div>
