@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, inject } from '@angular/core';
+import { AfterViewInit, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService, errorText } from './api';
@@ -10,7 +10,7 @@ import { config } from './config';
   imports: [CommonModule, FormsModule],
   templateUrl: './app.component.html'
 })
-export class AppComponent implements AfterViewInit, OnInit {
+export class AppComponent implements AfterViewInit {
   language: 'de' | 'bs' = 'de';
   private originalText = new WeakMap<Text, string>();
   private translations: Record<string, string> = {"ŽIGA · POUZDAN IZBOR":"ŽIGA · DIE ZUVERLÄSSIGE WAHL","Vozila":"Fahrzeuge","Auto-dijelovi":"Autoteile","Servis":"Werkstatt","O nama":"Über uns","Prijava":"Anmelden","Vaš put.":"Ihr Weg.","Naš posao.":"Unser Anspruch.","Pronađite automobil koji odgovara vašem životu. Uz pouzdanu podršku, servis i dijelove na jednom mjestu.":"Finden Sie das Fahrzeug, das zu Ihrem Leben passt. Mit zuverlässigem Service, Werkstatt und Ersatzteilen an einem Ort.","Istražite vozila":"Fahrzeuge entdecken","Usluge servisa":"Werkstatt-Leistungen","POUZDAN PARTNER NA PUTU":"IHR ZUVERLÄSSIGER PARTNER","DOBRO DOŠLI U AUTOHAUS ŽIGA":"WILLKOMMEN BEI AUTOHAUS ŽIGA","Vi birate pravac.":"Sie bestimmen die Richtung.","Mi brinemo o putu.":"Wir kümmern uns um den Weg.","Od odabira sljedećeg automobila do redovnog održavanja — cilj nam je da svaka vaša vožnja počne s povjerenjem.":"Von der Wahl Ihres nächsten Autos bis zur regelmäßigen Wartung – wir möchten, dass jede Fahrt mit Vertrauen beginnt.","Upoznajte nas":"Lernen Sie uns kennen","Prodaja vozila":"Fahrzeugverkauf","Podrška nakon kupovine":"Betreuung nach dem Kauf","PRONAĐITE SVOJ SLJEDEĆI AUTOMOBIL":"FINDEN SIE IHR NÄCHSTES AUTO","Vozila koja":"Fahrzeuge, die","pokreću.":"bewegen.","PRODAJA VOZILA":"FAHRZEUGVERKAUF","Pravi automobil":"Das passende Auto","za vaš ritam.":"für Ihren Alltag.","Pregledajte ponudu polovnih i novih vozila, detalje, fotografije i cijene.":"Entdecken Sie Neu- und Gebrauchtwagen mit Details, Fotos und Preisen.","Zatražite ponudu":"Angebot anfragen","PROBNA VOŽNJA":"PROBEFAHRT","Osjetite razliku":"Erleben Sie den Unterschied","za volanom.":"am Steuer.","Odaberite vozilo i dogovorite termin probne vožnje.":"Wählen Sie ein Fahrzeug und vereinbaren Sie eine Probefahrt.","Dogovorite termin":"Termin vereinbaren","Online katalog vozila i rezervacija probne vožnje bit će povezani s centralnim SaaS sistemom.":"Der Online-Fahrzeugkatalog und die Probefahrtbuchung werden mit dem zentralen SaaS-System verbunden.","SVE NA JEDNOM MJESTU":"ALLES AN EINEM ORT","Dijelovi koji":"Ersatzteile, die","odgovaraju.":"passen.","Pravi dio čini razliku. Pošaljite upit za auto-dijelove i pronađimo odgovarajuće rješenje za vaše vozilo.":"Das richtige Teil macht den Unterschied. Senden Sie eine Anfrage und wir finden die passende Lösung für Ihr Fahrzeug.","Pošaljite upit":"Anfrage senden","PARTS & ACCESSORIES":"ERSATZTEILE & ZUBEHÖR","BRIGA O VAŠEM VOZILU":"WIR KÜMMERN UNS UM IHR FAHRZEUG","Servis bez":"Werkstatt ohne","neizvjesnosti.":"Unsicherheit.","Dijagnostika":"Diagnose","Prvi korak je jasna dijagnoza i procjena potrebnih radova.":"Der erste Schritt ist eine klare Diagnose und eine Einschätzung der erforderlichen Arbeiten.","Mehaničarski radovi":"Mechanische Arbeiten","Održavanje i popravke uz dogovor o obimu i terminu.":"Wartung und Reparaturen nach Vereinbarung von Umfang und Termin.","Rezervacija termina":"Terminbuchung","Odaberite dan za servis. Prvi dolazak je predviđen za dijagnostiku.":"Wählen Sie einen Werkstatttermin. Der erste Besuch ist für die Diagnose vorgesehen.","VAŠE VRIJEME JE VAŽNO":"IHRE ZEIT IST WERTVOLL","Rezervišite servisni termin.":"Buchen Sie Ihren Werkstatttermin.","Zakažite termin":"Termin buchen","OSTANIMO U KONTAKTU":"BLEIBEN WIR IN KONTAKT","Tu smo za vaš":"Wir sind für Ihren","sljedeći korak.":"nächsten Schritt da.","IMATE PITANJE ILI ZAHTJEV?":"SIE HABEN EINE FRAGE ODER ANFRAGE?","Razgovarajmo o vašem vozilu.":"Sprechen wir über Ihr Fahrzeug.","Kontakt podaci i online obrasci bit će postavljeni kroz postavke Autohaus firme u SaaS administraciji.":"Kontaktdaten und Online-Formulare werden in den Autohaus-Einstellungen der SaaS-Administration hinterlegt.","Administracija firme":"Firmenverwaltung","Nazad na web-stranicu":"Zurück zur Website","SAAS PORTAL":"SAAS-PORTAL","Autohaus administracija":"Autohaus-Verwaltung","Prijava kroz zajednički SaaS sistem.":"Anmeldung über das gemeinsame SaaS-System.","Prijava zaposlenika":"Mitarbeiter-Anmeldung","Koristite korisnički račun koji je kreiran za Autohaus Žiga u Super Admin panelu.":"Verwenden Sie das Benutzerkonto, das für Autohaus Žiga im Super-Admin-Panel angelegt wurde.","Email adresa":"E-Mail-Adresse","Lozinka":"Passwort","Prijava...":"Anmeldung...","Prijavi se":"Anmelden","Uspješno ste prijavljeni.":"Sie sind erfolgreich angemeldet.","Autentifikacija koristi centralni SaaS API. Potrebno je još aktivirati Autohaus tenant tip i poslovne API module da bi se prikazali podaci o vozilima, kupcima, servisima i rezervacijama.":"Die Anmeldung nutzt die zentrale SaaS-API. Der Autohaus-Mandantentyp und die Geschäfts-API-Module müssen noch aktiviert werden, damit Fahrzeug-, Kunden-, Werkstatt- und Buchungsdaten angezeigt werden.","Odjavi se":"Abmelden","Sva prava zadržana.":"Alle Rechte vorbehalten.","Prijava zaposlenika ↗":"Mitarbeiter-Anmeldung ↗","Ovaj korisnički račun nema administratorsku ulogu firme.":"Dieses Benutzerkonto hat keine Administratorrolle für das Unternehmen.","Prijava je uspješna. Autohaus moduli će biti dostupni nakon povezivanja Autohaus API-ja.":"Anmeldung erfolgreich. Die Autohaus-Module sind nach der Verbindung der Autohaus-API verfügbar.","Odjavljeni ste.":"Sie wurden abgemeldet.","Odaberite datum i vrijeme te unesite ime i broj telefona.":"Bitte wählen Sie Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.","Odaberite vozilo, datum i vrijeme te unesite ime i broj telefona.":"Bitte wählen Sie ein Fahrzeug, Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.","Vaš zahtjev je poslan. Termin ćemo potvrditi telefonom.":"Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch."};
@@ -56,86 +56,6 @@ export class AppComponent implements AfterViewInit, OnInit {
     }
   }
 
-
-  vehicles: Array<{id:string;title:string;make:string;model:string;year:number;price:number;currency:string}> = [];
-  workshopDate = '';
-  workshopTime = '10:00';
-  testDriveDate = '';
-  testDriveTime = '10:00';
-  selectedVehicleId = '';
-  customerName = '';
-  customerPhone = '';
-  customerEmail = '';
-  customerMessage = '';
-  bookingBusy = false;
-  bookingNotice = '';
-  bookingError = '';
-
-  ngOnInit(): void {
-    this.api.get<typeof this.vehicles>(`/api/public/${config.companySlug}/autohaus/vehicles`).subscribe({
-      next: vehicles => this.vehicles = vehicles ?? [],
-      error: () => this.vehicles = []
-    });
-  }
-
-  get minBookingDate(): string {
-    const d = new Date(); d.setDate(d.getDate() + 1);
-    return this.localDate(d);
-  }
-
-  get maxBookingDate(): string {
-    const d = new Date(); d.setDate(d.getDate() + 60);
-    return this.localDate(d);
-  }
-
-  private localDate(d: Date): string {
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${year}-${month}-${day}`;
-  }
-
-  private bookingStart(date: string, time: string): string {
-    return new Date(`${date}T${time}:00`).toISOString();
-  }
-
-  submitWorkshopBooking(): void {
-    this.bookingNotice = ''; this.bookingError = '';
-    if (!this.workshopDate || !this.workshopTime || !this.customerName.trim() || !this.customerPhone.trim()) {
-      this.bookingError = this.tr('Bitte füllen Sie Name, Telefonnummer und Wunschtermin aus.');
-      return;
-    }
-    this.bookingBusy = true;
-    this.api.post(`/api/public/${config.companySlug}/autohaus/workshop-bookings`, {
-      startUtc: this.bookingStart(this.workshopDate, this.workshopTime),
-      customerName: this.customerName, customerPhone: this.customerPhone,
-      customerEmail: this.customerEmail || null, message: this.customerMessage || null
-    }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir melden uns zur Bestätigung.'); this.resetCustomer(); },
-      error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
-    });
-  }
-
-  submitTestDriveBooking(): void {
-    this.bookingNotice = ''; this.bookingError = '';
-    if (!this.selectedVehicleId || !this.testDriveDate || !this.testDriveTime || !this.customerName.trim() || !this.customerPhone.trim()) {
-      this.bookingError = this.tr('Bitte wählen Sie ein Fahrzeug, einen Termin und geben Sie Ihre Kontaktdaten ein.');
-      return;
-    }
-    this.bookingBusy = true;
-    this.api.post(`/api/public/${config.companySlug}/autohaus/test-drives`, {
-      vehicleId: this.selectedVehicleId, startUtc: this.bookingStart(this.testDriveDate, this.testDriveTime),
-      customerName: this.customerName, customerPhone: this.customerPhone,
-      customerEmail: this.customerEmail || null, message: this.customerMessage || null
-    }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Probefahrt-Anfrage wurde übermittelt. Wir melden uns zur Bestätigung.'); this.resetCustomer(); },
-      error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
-    });
-  }
-
-  private resetCustomer(): void {
-    this.customerName = ''; this.customerPhone = ''; this.customerEmail = ''; this.customerMessage = '';
-  }
 
   private api = inject(ApiService);
   company = config.companyName;
