@@ -42,9 +42,44 @@
 
   <section class="booking-section" id="buchungen"><div class="section-wrap">
     <div class="section-heading"><span>ONLINE-SERVICE</span><h2>Einfach Termin vereinbaren.</h2><p>Wählen Sie den passenden Termin – wir kümmern uns um den Rest.</p></div>
+    <p class="booking-feedback success" *ngIf="bookingNotice">{{bookingNotice}}</p>
+    <p class="booking-feedback error" *ngIf="bookingError">{{bookingError}}</p>
     <div class="booking-grid">
-      <article class="booking-card workshop-booking"><div class="booking-photo"></div><div class="booking-content"><div class="booking-icon">🔧</div><h3>Werkstatttermin buchen</h3><p>Wählen Sie Ihren Wunschtermin. Der erste Besuch ist immer ein Diagnosetermin.</p><form (ngSubmit)="submitWorkshopBooking()"><div class="booking-fields"><label>Tag<input type="date" name="workshopDate" [(ngModel)]="workshopDate" [min]="minBookingDate" [max]="maxBookingDate" required></label><label>Uhrzeit<select name="workshopTime" [(ngModel)]="workshopTime"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label></div><div class="booking-fields"><label>Name<input name="customerName" [(ngModel)]="customerName" autocomplete="name" required></label><label>Telefon<input name="customerPhone" [(ngModel)]="customerPhone" autocomplete="tel" required></label></div><label>E-Mail (optional)<input type="email" name="customerEmail" [(ngModel)]="customerEmail" autocomplete="email"></label><label>Nachricht (optional)<textarea name="customerMessage" [(ngModel)]="customerMessage" rows="2"></textarea></label><button class="button button-blue" type="submit" [disabled]="bookingBusy">{{bookingBusy ? 'Wird gesendet …' : 'Werkstatttermin anfragen →'}}</button></form></div></article>
-      <article class="booking-card test-booking"><div class="booking-photo"></div><div class="booking-content"><div class="booking-icon">◉</div><h3>Probefahrt buchen</h3><p>Wählen Sie Ihr Wunschfahrzeug und Ihren Termin. Die Probefahrt dauert 45 Minuten.</p><form (ngSubmit)="submitTestDriveBooking()"><label>Fahrzeug wählen<select name="selectedVehicleId" [(ngModel)]="selectedVehicleId" required><option value="">Fahrzeug auswählen …</option><option *ngFor="let vehicle of vehicles" [value]="vehicle.id">{{vehicle.title}} · {{vehicle.year}} · {{vehicle.price | number:'1.0-0'}} {{vehicle.currency || 'BAM'}}</option></select></label><div class="booking-fields"><label>Tag<input type="date" name="testDriveDate" [(ngModel)]="testDriveDate" [min]="minBookingDate" [max]="maxBookingDate" required></label><label>Uhrzeit<select name="testDriveTime" [(ngModel)]="testDriveTime"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label></div><div class="booking-fields"><label>Name<input name="customerName" [(ngModel)]="customerName" required></label><label>Telefon<input name="customerPhone" [(ngModel)]="customerPhone" required></label></div><label>E-Mail (optional)<input type="email" name="customerEmail" [(ngModel)]="customerEmail"></label><label>Nachricht (optional)<textarea name="customerMessage" [(ngModel)]="customerMessage" rows="2"></textarea></label><button class="button button-blue" type="submit" [disabled]="bookingBusy || !vehicles.length">{{bookingBusy ? 'Wird gesendet …' : 'Probefahrt anfragen →'}}</button><small *ngIf="!vehicles.length" class="inventory-note">Aktuell sind noch keine Fahrzeuge online verfügbar.</small></form></div></article>
+      <article class="booking-card workshop-booking"><div class="booking-photo"></div>
+        <form class="booking-content" (ngSubmit)="submitWorkshop()">
+          <div class="booking-icon">🔧</div><h3>Werkstatttermin buchen</h3>
+          <p>Wählen Sie den gewünschten Tag und die Uhrzeit. Der erste Termin ist immer ein Diagnosetermin.</p>
+          <label>Datum und Uhrzeit<input type="datetime-local" name="workshopDateTime" [(ngModel)]="workshopDateTime" [min]="minDateTime" required></label>
+          <div class="booking-fields">
+            <label>Name<input type="text" name="workshopName" [(ngModel)]="workshopCustomerName" autocomplete="name" required></label>
+            <label>Telefon<input type="tel" name="workshopPhone" [(ngModel)]="workshopCustomerPhone" autocomplete="tel" required></label>
+          </div>
+          <label>E-Mail (optional)<input type="email" name="workshopEmail" [(ngModel)]="workshopCustomerEmail" autocomplete="email"></label>
+          <label>Nachricht (optional)<textarea name="workshopMessage" [(ngModel)]="workshopMessage" rows="2"></textarea></label>
+          <button type="submit" class="button button-blue" [disabled]="bookingBusy">{{bookingBusy ? 'Wird gesendet …' : 'Termin für Werkstatt buchen →'}}</button>
+        </form>
+      </article>
+      <article class="booking-card test-booking"><div class="booking-photo"></div>
+        <form class="booking-content" (ngSubmit)="submitTestDrive()">
+          <div class="booking-icon">◉</div><h3>Probefahrt buchen</h3>
+          <p>Wählen Sie Ihr Wunschfahrzeug und einen Termin. Eine Probefahrt dauert 45 Minuten.</p>
+          <label>Fahrzeug wählen
+            <select name="vehicle" [(ngModel)]="selectedVehicleId" required>
+              <option value="">Fahrzeug auswählen …</option>
+              <option *ngFor="let vehicle of vehicles" [value]="vehicle.id">{{vehicle.title}} · {{vehicle.price | number:'1.0-0'}} {{vehicle.currency || '€'}}</option>
+            </select>
+          </label>
+          <p class="no-vehicles" *ngIf="vehicles.length === 0">Aktuell sind noch keine Fahrzeuge online. Bitte kontaktieren Sie uns telefonisch.</p>
+          <label>Datum und Uhrzeit<input type="datetime-local" name="testDriveDateTime" [(ngModel)]="testDriveDateTime" [min]="minDateTime" required></label>
+          <div class="booking-fields">
+            <label>Name<input type="text" name="testName" [(ngModel)]="testCustomerName" autocomplete="name" required></label>
+            <label>Telefon<input type="tel" name="testPhone" [(ngModel)]="testCustomerPhone" autocomplete="tel" required></label>
+          </div>
+          <label>E-Mail (optional)<input type="email" name="testEmail" [(ngModel)]="testCustomerEmail" autocomplete="email"></label>
+          <label>Nachricht (optional)<textarea name="testMessage" [(ngModel)]="testMessage" rows="2"></textarea></label>
+          <button type="submit" class="button button-blue" [disabled]="bookingBusy || vehicles.length === 0">{{bookingBusy ? 'Wird gesendet …' : 'Probefahrt buchen →'}}</button>
+        </form>
+      </article>
     </div>
   </div></section>
 
@@ -60,4 +95,9 @@
     <div class="login-card" *ngIf="loggedIn"><div class="logged-icon">✓</div><h2>Erfolgreich angemeldet.</h2><p>Die Authentifizierung nutzt die zentrale SaaS-API. Die Autohaus-Module werden nach Aktivierung der API angezeigt.</p><button class="button button-dark full-button" (click)="logout()">Abmelden</button></div>
   </div>
 </main>
-<footer class="site-footer"><div class="footer-brand"><strong>Autovertrieb <em>Ziga</em></strong><small>Wattenscheider Str. 161<br>44793 Bochum</small><small>☎ 0170 / 14777 14 · 0234 / 325 84 44<br>✉ billigerger1@aol.com</small></div><div class="footer-hours"><b>◷ Öffnungszeiten</b><span>Mo – Fr: 09:00 – 18:00 Uhr</span><span>Sa: 09:00 – 14:00 Uhr</span><span>und nach Vereinbarung</span></div><div class="footer-social"><b>Folgen Sie uns</b><span>f&nbsp;&nbsp; ◎ &nbsp;▶</span></div><a class="footer-map" href="https://www.google.com/maps/search/?api=1&query=Wattenscheider+Str.+161%2C+44793+Bochum" target="_blank" rel="noopener">📍 Autovertrieb Ziga<br><strong>Route planen →</strong></a><div class="footer-bottom"><span>© {{year}} Autovertrieb Ziga – Alle Rechte vorbehalten.</span><span><a href="#kontakt">Impressum</a> &nbsp;|&nbsp; <a href="#kontakt">Datenschutz</a> &nbsp;|&nbsp; <a href="#kontakt">AGB</a></span><button class="footer-admin" (click)="openAdmin()">Mitarbeiter-Anmeldung ↗</button></div></footer>
+<footer class="site-footer">
+  <div class="footer-company"><strong>Autovertrieb <em>Ziga</em></strong><span>Wattenscheider Str. 161<br>44793 Bochum</span><a href="tel:+491701477714">0170 / 14777 14</a><a href="tel:+492343258444">0234 / 325 84 44</a><a href="mailto:billigerger1@aol.com">billigerger1@aol.com</a></div>
+  <div class="footer-hours"><h3>◷ Öffnungszeiten</h3><p>Mo – Fr: 09:00 – 18:00 Uhr<br>Sa: 09:00 – 14:00 Uhr<br>und nach Vereinbarung</p></div>
+  <div class="footer-map"><iframe title="Standort Autovertrieb Ziga in Bochum" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Wattenscheider%20Str.%20161%2C%2044793%20Bochum&output=embed"></iframe><a href="https://www.google.com/maps/dir/?api=1&destination=Wattenscheider%20Str.%20161%2C%2044793%20Bochum" target="_blank" rel="noopener">Route planen →</a></div>
+  <div class="footer-bottom"><span>© {{year}} Autovertrieb Ziga – Alle Rechte vorbehalten.</span><span><a href="#kontakt">Impressum</a> · <a href="#kontakt">Datenschutz</a> · <a href="#kontakt">AGB</a></span><button class="footer-admin" (click)="openAdmin()">Mitarbeiter-Anmeldung ↗</button></div>
+</footer>
