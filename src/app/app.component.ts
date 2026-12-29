@@ -200,6 +200,30 @@ export class AppComponent implements AfterViewInit {
   setBookingStatus(id: string, status: string): void { this.api.patch(`/api/admin/autohaus/bookings/${id}/status`, {status}).subscribe({ next: () => this.loadAdminData(), error: e => this.adminError = errorText(e) }); }
   setInquiryStatus(id: string, status: string): void { this.api.patch(`/api/admin/autohaus/inquiries/${id}/status`, {status}).subscribe({ next: () => this.loadAdminData(), error: e => this.adminError = errorText(e) }); }
 
+  vehicleForm: any = this.emptyVehicle();
+  partForm: any = this.emptyPart();
+  editingVehicleId: string | null = null;
+  editingPartId: string | null = null;
+  savingVehicle = false; savingPart = false;
+  private emptyVehicle(): any { return { title:'', make:'', model:'', year:new Date().getFullYear(), mileageKm:0, fuel:'Diesel', transmission:'Manuell', powerKw:null, price:0, currency:'EUR', description:'', imageUrl:'', isPublished:true }; }
+  private emptyPart(): any { return { name:'', sku:'', description:'', price:0, currency:'EUR', imageUrl:'', stockQuantity:0, isActive:true }; }
+  newVehicle(): void { this.editingVehicleId=null; this.vehicleForm=this.emptyVehicle(); }
+  editVehicle(v:any): void { this.editingVehicleId=v.id; this.vehicleForm={...v}; this.adminTab='vehicles'; }
+  saveVehicle(): void {
+    this.savingVehicle=true; this.adminError='';
+    const request=this.editingVehicleId ? this.api.put<any>(`/api/admin/autohaus/vehicles/${this.editingVehicleId}`,this.vehicleForm) : this.api.post<any>('/api/admin/autohaus/vehicles',this.vehicleForm);
+    request.subscribe({next:()=>{this.savingVehicle=false;this.newVehicle();this.loadAdminData();},error:e=>{this.savingVehicle=false;this.adminError=errorText(e);}});
+  }
+  deleteVehicle(v:any): void { if(!confirm('Vozilo će biti uklonjeno iz javne ponude. Nastaviti?')) return; this.api.delete(`/api/admin/autohaus/vehicles/${v.id}`).subscribe({next:()=>this.loadAdminData(),error:e=>this.adminError=errorText(e)}); }
+  newPart(): void { this.editingPartId=null; this.partForm=this.emptyPart(); }
+  editPart(p:any): void { this.editingPartId=p.id; this.partForm={...p}; this.adminTab='parts'; }
+  savePart(): void {
+    this.savingPart=true; this.adminError='';
+    const request=this.editingPartId ? this.api.put<any>(`/api/admin/autohaus/parts/${this.editingPartId}`,this.partForm) : this.api.post<any>('/api/admin/autohaus/parts',this.partForm);
+    request.subscribe({next:()=>{this.savingPart=false;this.newPart();this.loadAdminData();},error:e=>{this.savingPart=false;this.adminError=errorText(e);}});
+  }
+  deletePart(p:any): void { if(!confirm('Dio će biti deaktiviran. Nastaviti?')) return; this.api.delete(`/api/admin/autohaus/parts/${p.id}`).subscribe({next:()=>this.loadAdminData(),error:e=>this.adminError=errorText(e)}); }
+
   logout(): void {
     this.api.clearToken();
     this.loggedIn = false;
