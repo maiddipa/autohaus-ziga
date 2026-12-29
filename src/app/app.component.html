@@ -1,0 +1,117 @@
+<header class="site-header">
+  <a class="brand" href="#" (click)="openSite(); $event.preventDefault()">
+    <span class="brand-mark">Ž</span>
+    <span class="brand-copy"><strong>AUTOHAUS</strong><small>ŽIGA · POUZDAN IZBOR</small></span>
+  </a>
+  <nav class="desktop-nav">
+    <a href="#vozila">Vozila</a>
+    <a href="#dijelovi">Auto-dijelovi</a>
+    <a href="#servis">Servis</a>
+    <a href="#o-nama">O nama</a>
+  </nav>
+  <div class="header-actions">
+    <button class="admin-link" (click)="openAdmin()">Prijava</button>
+    <button class="button button-dark header-cta" (click)="scrollTo('kontakt')">Kontakt <span>↗</span></button>
+  </div>
+</header>
+
+<main *ngIf="activeView === 'site'">
+  <section class="hero">
+    <div class="hero-image"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <div class="eyebrow light"><span></span> AUTOHAUS ŽIGA</div>
+      <h1>Vaš put.<br><em>Naš posao.</em></h1>
+      <p>Pronađite automobil koji odgovara vašem životu. Uz pouzdanu podršku, servis i dijelove na jednom mjestu.</p>
+      <div class="hero-actions">
+        <button class="button button-accent" (click)="scrollTo('vozila')">Istražite vozila <span>↗</span></button>
+        <button class="button button-outline" (click)="scrollTo('servis')">Usluge servisa</button>
+      </div>
+      <div class="hero-foot"><span>01 / 04</span><span class="hero-line"></span><span>POUZDAN PARTNER NA PUTU</span></div>
+    </div>
+    <div class="hero-stamp"><strong>Ž</strong><span>DRIVE WITH<br>CONFIDENCE</span></div>
+  </section>
+
+  <section class="intro section-wrap" id="o-nama">
+    <div class="eyebrow"><span></span> DOBRO DOŠLI U AUTOHAUS ŽIGA</div>
+    <div class="intro-grid">
+      <h2>Vi birate pravac.<br><em>Mi brinemo o putu.</em></h2>
+      <div class="intro-copy">
+        <p>Od odabira sljedećeg automobila do redovnog održavanja — cilj nam je da svaka vaša vožnja počne s povjerenjem.</p>
+        <button class="text-link" (click)="scrollTo('kontakt')">Upoznajte nas <span>↗</span></button>
+      </div>
+    </div>
+    <div class="stats">
+      <div><strong>01</strong><span>Prodaja vozila</span></div>
+      <div><strong>02</strong><span>Auto-dijelovi</span></div>
+      <div><strong>03</strong><span>Servis i dijagnostika</span></div>
+      <div><strong>04</strong><span>Podrška nakon kupovine</span></div>
+    </div>
+  </section>
+
+  <section class="dark-section" id="vozila">
+    <div class="section-wrap">
+      <div class="section-top">
+        <div><div class="eyebrow light"><span></span> PRONAĐITE SVOJ SLJEDEĆI AUTOMOBIL</div><h2>Vozila koja <em>pokreću.</em></h2></div>
+        <span class="section-number">01 — VOZILA</span>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card car-card">
+          <div class="feature-icon">↗</div><div class="feature-content"><span>PRODAJA VOZILA</span><h3>Pravi automobil<br>za vaš ritam.</h3><p>Pregledajte ponudu polovnih i novih vozila, detalje, fotografije i cijene.</p><button class="feature-link" (click)="scrollTo('kontakt')">Zatražite ponudu <b>↗</b></button></div>
+        </article>
+        <article class="feature-card test-card">
+          <div class="feature-icon">⌁</div><div class="feature-content"><span>PROBNA VOŽNJA</span><h3>Osjetite razliku<br>za volanom.</h3><p>Odaberite vozilo i dogovorite termin probne vožnje.</p><button class="feature-link" (click)="scrollTo('kontakt')">Dogovorite termin <b>↗</b></button></div>
+        </article>
+      </div>
+      <p class="integration-note">Online katalog vozila i rezervacija probne vožnje bit će povezani s centralnim SaaS sistemom.</p>
+    </div>
+  </section>
+
+  <section class="parts-section section-wrap" id="dijelovi">
+    <div class="parts-copy"><div class="eyebrow"><span></span> SVE NA JEDNOM MJESTU</div><h2>Dijelovi koji<br><em>odgovaraju.</em></h2><p>Pravi dio čini razliku. Pošaljite upit za auto-dijelove i pronađimo odgovarajuće rješenje za vaše vozilo.</p><button class="button button-dark" (click)="scrollTo('kontakt')">Pošaljite upit <span>↗</span></button></div>
+    <div class="parts-art"><div class="parts-ring ring-one"></div><div class="parts-ring ring-two"></div><div class="parts-center">Ž</div><span class="parts-label">PARTS & ACCESSORIES</span></div>
+  </section>
+
+  <section class="service-section" id="servis">
+    <div class="section-wrap">
+      <div class="section-top"><div><div class="eyebrow light"><span></span> BRIGA O VAŠEM VOZILU</div><h2>Servis bez <em>neizvjesnosti.</em></h2></div><span class="section-number">02 — SERVIS</span></div>
+      <div class="service-grid">
+        <article><span class="service-no">01</span><div class="service-symbol">⌕</div><h3>Dijagnostika</h3><p>Prvi korak je jasna dijagnoza i procjena potrebnih radova.</p></article>
+        <article><span class="service-no">02</span><div class="service-symbol">⚙</div><h3>Mehaničarski radovi</h3><p>Održavanje i popravke uz dogovor o obimu i terminu.</p></article>
+        <article><span class="service-no">03</span><div class="service-symbol">◷</div><h3>Rezervacija termina</h3><p>Odaberite dan za servis. Prvi dolazak je predviđen za dijagnostiku.</p></article>
+      </div>
+      <div class="service-banner"><div><span>VAŠE VRIJEME JE VAŽNO</span><h3>Rezervišite servisni termin.</h3></div><button class="button button-accent" (click)="scrollTo('kontakt')">Zakažite termin <span>↗</span></button></div>
+      <p class="integration-note">Online raspored, dijagnostički termini i servisni nalozi zahtijevaju aktivaciju Autohaus modula na SaaS API-ju.</p>
+    </div>
+  </section>
+
+  <section class="contact-section section-wrap" id="kontakt">
+    <div><div class="eyebrow"><span></span> OSTANIMO U KONTAKTU</div><h2>Tu smo za vaš<br><em>sljedeći korak.</em></h2></div>
+    <div class="contact-card"><span>IMATE PITANJE ILI ZAHTJEV?</span><h3>Razgovarajmo o vašem vozilu.</h3><p>Kontakt podaci i online obrasci bit će postavljeni kroz postavke Autohaus firme u SaaS administraciji.</p><button class="text-link" (click)="openAdmin()">Administracija firme <span>↗</span></button></div>
+  </section>
+</main>
+
+<main class="admin-page" *ngIf="activeView === 'admin'">
+  <div class="admin-shell">
+    <button class="text-link back-link" (click)="openSite()">← Nazad na web-stranicu</button>
+    <div class="admin-heading"><div class="brand-mark">Ž</div><div><div class="eyebrow"><span></span> SAAS PORTAL</div><h1>Autohaus administracija</h1><p>Prijava kroz zajednički SaaS sistem.</p></div></div>
+    <p class="message error" *ngIf="error">{{error}}</p><p class="message success" *ngIf="notice">{{notice}}</p>
+    <form class="login-card" *ngIf="!loggedIn" (ngSubmit)="login()">
+      <h2>Prijava zaposlenika</h2><p>Koristite korisnički račun koji je kreiran za Autohaus Žiga u Super Admin panelu.</p>
+      <label>Email adresa<input type="email" name="email" [(ngModel)]="email" autocomplete="username" required></label>
+      <label>Lozinka<input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" required></label>
+      <button class="button button-dark full-button" [disabled]="busy">{{busy ? 'Prijava...' : 'Prijavi se'} <span>↗</span></button>
+    </form>
+    <div class="login-card" *ngIf="loggedIn">
+      <div class="logged-icon">✓</div><h2>Uspješno ste prijavljeni.</h2><p>Autentifikacija koristi centralni SaaS API. Potrebno je još aktivirati Autohaus tenant tip i poslovne API module da bi se prikazali podaci o vozilima, kupcima, servisima i rezervacijama.</p>
+      <button class="button button-dark full-button" (click)="logout()">Odjavi se</button>
+    </div>
+    <div class="admin-foot">AUTOHAUS ŽIGA · SAAS PLATFORM</div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <a class="brand footer-brand" href="#" (click)="openSite(); $event.preventDefault()"><span class="brand-mark">Ž</span><span class="brand-copy"><strong>AUTOHAUS</strong><small>ŽIGA · POUZDAN IZBOR</small></span></a>
+  <span>© {{year}} Autohaus Žiga. Sva prava zadržana.</span>
+  <button class="footer-admin" (click)="openAdmin()">Prijava zaposlenika ↗</button>
+</footer>
