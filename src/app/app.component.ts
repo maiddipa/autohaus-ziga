@@ -37,7 +37,7 @@ export class AppComponent implements AfterViewInit, OnInit {
     "Mitarbeiter-Anmeldung": "Prijava zaposlenika", "Erfolgreich angemeldet.": "Uspješno ste prijavljeni.", "Abmelden": "Odjava", "Datum und Uhrzeit": "Datum i vrijeme", "Name": "Ime", "E-Mail (optional)": "E-mail (opcionalno)", "Nachricht (optional)": "Poruka (opcionalno)", "Der erste Termin ist immer ein Diagnosetermin.": "Prvi termin je uvijek dijagnostika.", "Wählen Sie den gewünschten Tag und die Uhrzeit.": "Odaberite željeni dan i vrijeme.", "Eine Probefahrt dauert 45 Minuten.": "Probna vožnja traje 45 minuta.", "Aktuell sind noch keine Fahrzeuge online. Bitte kontaktieren Sie uns telefonisch.": "Trenutno nema objavljenih vozila. Molimo kontaktirajte nas telefonom.", "Bitte wählen Sie Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.": "Odaberite datum i vrijeme te unesite ime i broj telefona.", "Bitte wählen Sie ein Fahrzeug, Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.": "Odaberite vozilo, datum i vrijeme te unesite ime i broj telefona.", "Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.": "Vaš zahtjev je poslan. Termin ćemo potvrditi telefonom.", "Wird gesendet …": "Slanje …"
   };
 
-  ngAfterViewInit(): void { this.applyLanguage(); this.loadPublicData(); }
+  ngAfterViewInit(): void { this.applyLanguage(); }
   setLanguage(language: 'de' | 'bs'): void { this.language = language; this.applyLanguage(); }
   tr(bosnian: string): string { return this.language === 'de' ? (this.translations[bosnian] ?? bosnian) : bosnian; }
   private applyLanguage(): void {
@@ -140,22 +140,6 @@ export class AppComponent implements AfterViewInit, OnInit {
   private api = inject(ApiService);
   company = config.companyName;
   year = new Date().getFullYear();
-  vehicles: any[] = [];
-  workshopDateTime = '';
-  testDriveDateTime = '';
-  workshopCustomerName = '';
-  workshopCustomerPhone = '';
-  workshopCustomerEmail = '';
-  workshopMessage = '';
-  testCustomerName = '';
-  testCustomerPhone = '';
-  testCustomerEmail = '';
-  testMessage = '';
-  selectedVehicleId = '';
-  bookingBusy = false;
-  bookingNotice = '';
-  bookingError = '';
-  minDateTime = new Date(Date.now() + 60 * 60 * 1000).toISOString().slice(0, 16);
   activeView: 'site' | 'admin' = 'site';
   loggedIn = this.api.isLoggedIn();
   email = '';
@@ -203,51 +187,6 @@ export class AppComponent implements AfterViewInit, OnInit {
     this.api.clearToken();
     this.loggedIn = false;
     this.notice = this.tr('Odjavljeni ste.');
-  }
-
-  loadPublicData(): void {
-    this.api.get<any[]>(`/api/public/${config.companySlug}/autohaus/vehicles`).subscribe({
-      next: items => this.vehicles = Array.isArray(items) ? items : [],
-      error: () => this.vehicles = []
-    });
-  }
-
-  private toUtc(value: string): string {
-    return new Date(value).toISOString();
-  }
-
-  submitWorkshop(): void {
-    this.bookingNotice = ''; this.bookingError = '';
-    if (!this.workshopDateTime || !this.workshopCustomerName.trim() || !this.workshopCustomerPhone.trim()) {
-      this.bookingError = this.tr('Odaberite datum i vrijeme te unesite ime i broj telefona.');
-      return;
-    }
-    this.bookingBusy = true;
-    this.api.post<any>(`/api/public/${config.companySlug}/autohaus/workshop-bookings`, {
-      startUtc: this.toUtc(this.workshopDateTime), customerName: this.workshopCustomerName,
-      customerPhone: this.workshopCustomerPhone, customerEmail: this.workshopCustomerEmail || null,
-      message: this.workshopMessage || null
-    }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Vaš zahtjev je poslan. Termin ćemo potvrditi telefonom.'); this.workshopDateTime = ''; },
-      error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
-    });
-  }
-
-  submitTestDrive(): void {
-    this.bookingNotice = ''; this.bookingError = '';
-    if (!this.selectedVehicleId || !this.testDriveDateTime || !this.testCustomerName.trim() || !this.testCustomerPhone.trim()) {
-      this.bookingError = this.tr('Odaberite vozilo, datum i vrijeme te unesite ime i broj telefona.');
-      return;
-    }
-    this.bookingBusy = true;
-    this.api.post<any>(`/api/public/${config.companySlug}/autohaus/test-drives`, {
-      vehicleId: this.selectedVehicleId, startUtc: this.toUtc(this.testDriveDateTime),
-      customerName: this.testCustomerName, customerPhone: this.testCustomerPhone,
-      customerEmail: this.testCustomerEmail || null, message: this.testMessage || null
-    }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.'); this.testDriveDateTime = ''; },
-      error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
-    });
   }
 
   scrollTo(id: string): void {
