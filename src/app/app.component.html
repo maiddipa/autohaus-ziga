@@ -44,23 +44,26 @@
     <div class="section-heading"><span>ONLINE-SERVICE</span><h2>Einfach Termin vereinbaren.</h2><p>Wählen Sie den passenden Termin – wir kümmern uns um den Rest.</p></div>
     <p class="booking-feedback success" *ngIf="bookingNotice">{{bookingNotice}}</p>
     <p class="booking-feedback error" *ngIf="bookingError">{{bookingError}}</p>
+    <p class="booking-feedback success" *ngIf="bookingNotice">{{bookingNotice}}</p>
+    <p class="booking-feedback error" *ngIf="bookingError">{{bookingError}}</p>
     <div class="booking-grid">
       <article class="booking-card workshop-booking"><div class="booking-photo"></div>
-        <form class="booking-content" (ngSubmit)="submitWorkshop()">
+        <form class="booking-content" (ngSubmit)="submitWorkshopBooking()">
           <div class="booking-icon">🔧</div><h3>Werkstatttermin buchen</h3>
           <p>Wählen Sie den gewünschten Tag und die Uhrzeit. Der erste Termin ist immer ein Diagnosetermin.</p>
-          <label>Datum und Uhrzeit<input type="datetime-local" name="workshopDateTime" [(ngModel)]="workshopDateTime" [min]="minDateTime" required></label>
           <div class="booking-fields">
-            <label>Name<input type="text" name="workshopName" [(ngModel)]="workshopCustomerName" autocomplete="name" required></label>
-            <label>Telefon<input type="tel" name="workshopPhone" [(ngModel)]="workshopCustomerPhone" autocomplete="tel" required></label>
+            <label>Tag wählen<input type="date" name="workshopDate" [(ngModel)]="workshopDate" [min]="minBookingDate" [max]="maxBookingDate" required></label>
+            <label>Uhrzeit<input type="time" name="workshopTime" [(ngModel)]="workshopTime" required></label>
           </div>
-          <label>E-Mail (optional)<input type="email" name="workshopEmail" [(ngModel)]="workshopCustomerEmail" autocomplete="email"></label>
-          <label>Nachricht (optional)<textarea name="workshopMessage" [(ngModel)]="workshopMessage" rows="2"></textarea></label>
+          <label>Name<input type="text" name="customerNameWorkshop" [(ngModel)]="customerName" autocomplete="name" required></label>
+          <label>Telefon<input type="tel" name="customerPhoneWorkshop" [(ngModel)]="customerPhone" autocomplete="tel" required></label>
+          <label>E-Mail (optional)<input type="email" name="customerEmailWorkshop" [(ngModel)]="customerEmail" autocomplete="email"></label>
+          <label>Nachricht (optional)<textarea name="customerMessageWorkshop" [(ngModel)]="customerMessage" rows="2"></textarea></label>
           <button type="submit" class="button button-blue" [disabled]="bookingBusy">{{bookingBusy ? 'Wird gesendet …' : 'Termin für Werkstatt buchen →'}}</button>
         </form>
       </article>
       <article class="booking-card test-booking"><div class="booking-photo"></div>
-        <form class="booking-content" (ngSubmit)="submitTestDrive()">
+        <form class="booking-content" (ngSubmit)="submitTestDriveBooking()">
           <div class="booking-icon">◉</div><h3>Probefahrt buchen</h3>
           <p>Wählen Sie Ihr Wunschfahrzeug und einen Termin. Eine Probefahrt dauert 45 Minuten.</p>
           <label>Fahrzeug wählen
@@ -70,13 +73,14 @@
             </select>
           </label>
           <p class="no-vehicles" *ngIf="vehicles.length === 0">Aktuell sind noch keine Fahrzeuge online. Bitte kontaktieren Sie uns telefonisch.</p>
-          <label>Datum und Uhrzeit<input type="datetime-local" name="testDriveDateTime" [(ngModel)]="testDriveDateTime" [min]="minDateTime" required></label>
           <div class="booking-fields">
-            <label>Name<input type="text" name="testName" [(ngModel)]="testCustomerName" autocomplete="name" required></label>
-            <label>Telefon<input type="tel" name="testPhone" [(ngModel)]="testCustomerPhone" autocomplete="tel" required></label>
+            <label>Tag wählen<input type="date" name="testDriveDate" [(ngModel)]="testDriveDate" [min]="minBookingDate" [max]="maxBookingDate" required></label>
+            <label>Uhrzeit<input type="time" name="testDriveTime" [(ngModel)]="testDriveTime" required></label>
           </div>
-          <label>E-Mail (optional)<input type="email" name="testEmail" [(ngModel)]="testCustomerEmail" autocomplete="email"></label>
-          <label>Nachricht (optional)<textarea name="testMessage" [(ngModel)]="testMessage" rows="2"></textarea></label>
+          <label>Name<input type="text" name="customerNameTest" [(ngModel)]="customerName" autocomplete="name" required></label>
+          <label>Telefon<input type="tel" name="customerPhoneTest" [(ngModel)]="customerPhone" autocomplete="tel" required></label>
+          <label>E-Mail (optional)<input type="email" name="customerEmailTest" [(ngModel)]="customerEmail" autocomplete="email"></label>
+          <label>Nachricht (optional)<textarea name="customerMessageTest" [(ngModel)]="customerMessage" rows="2"></textarea></label>
           <button type="submit" class="button button-blue" [disabled]="bookingBusy || vehicles.length === 0">{{bookingBusy ? 'Wird gesendet …' : 'Probefahrt buchen →'}}</button>
         </form>
       </article>
