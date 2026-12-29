@@ -61,22 +61,38 @@ export class AppComponent implements AfterViewInit {
   company = config.companyName;
   year = new Date().getFullYear();
 
+
   vehicles: any[] = [];
-  workshopDateTime = '';
-  testDriveDateTime = '';
-  workshopCustomerName = '';
-  workshopCustomerPhone = '';
-  workshopCustomerEmail = '';
-  workshopMessage = '';
-  testCustomerName = '';
-  testCustomerPhone = '';
-  testCustomerEmail = '';
-  testMessage = '';
+  workshopDate = '';
+  workshopTime = '10:00';
+  testDriveDate = '';
+  testDriveTime = '10:00';
   selectedVehicleId = '';
+  customerName = '';
+  customerPhone = '';
+  customerEmail = '';
+  customerMessage = '';
   bookingBusy = false;
   bookingNotice = '';
   bookingError = '';
-  minDateTime = new Date(Date.now() + 60 * 60 * 1000 - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+  get minBookingDate(): string {
+    const d = new Date(); d.setDate(d.getDate() + 1);
+    return this.localDate(d);
+  }
+
+  get maxBookingDate(): string {
+    const d = new Date(); d.setDate(d.getDate() + 60);
+    return this.localDate(d);
+  }
+
+  private localDate(d: Date): string {
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  private bookingStart(date: string, time: string): string {
+    return new Date(`${date}T${time}:00`).toISOString();
+  }
 
   loadPublicData(): void {
     this.api.get<any[]>(`/api/public/${config.companySlug}/autohaus/vehicles`).subscribe({
@@ -85,42 +101,42 @@ export class AppComponent implements AfterViewInit {
     });
   }
 
-  private toUtc(value: string): string {
-    return new Date(value).toISOString();
-  }
-
-  submitWorkshop(): void {
+  submitWorkshopBooking(): void {
     this.bookingNotice = ''; this.bookingError = '';
-    if (!this.workshopDateTime || !this.workshopCustomerName.trim() || !this.workshopCustomerPhone.trim()) {
+    if (!this.workshopDate || !this.workshopTime || !this.customerName.trim() || !this.customerPhone.trim()) {
       this.bookingError = this.tr('Bitte wählen Sie Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.');
       return;
     }
     this.bookingBusy = true;
     this.api.post<any>(`/api/public/${config.companySlug}/autohaus/workshop-bookings`, {
-      startUtc: this.toUtc(this.workshopDateTime), customerName: this.workshopCustomerName,
-      customerPhone: this.workshopCustomerPhone, customerEmail: this.workshopCustomerEmail || null,
-      message: this.workshopMessage || null
+      startUtc: this.bookingStart(this.workshopDate, this.workshopTime),
+      customerName: this.customerName, customerPhone: this.customerPhone,
+      customerEmail: this.customerEmail || null, message: this.customerMessage || null
     }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.'); this.workshopDateTime = ''; },
+      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.'); this.resetCustomer(); this.workshopDate = ''; },
       error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
     });
   }
 
-  submitTestDrive(): void {
+  submitTestDriveBooking(): void {
     this.bookingNotice = ''; this.bookingError = '';
-    if (!this.selectedVehicleId || !this.testDriveDateTime || !this.testCustomerName.trim() || !this.testCustomerPhone.trim()) {
+    if (!this.selectedVehicleId || !this.testDriveDate || !this.testDriveTime || !this.customerName.trim() || !this.customerPhone.trim()) {
       this.bookingError = this.tr('Bitte wählen Sie ein Fahrzeug, Datum und Uhrzeit und geben Sie Name und Telefonnummer ein.');
       return;
     }
     this.bookingBusy = true;
     this.api.post<any>(`/api/public/${config.companySlug}/autohaus/test-drives`, {
-      vehicleId: this.selectedVehicleId, startUtc: this.toUtc(this.testDriveDateTime),
-      customerName: this.testCustomerName, customerPhone: this.testCustomerPhone,
-      customerEmail: this.testCustomerEmail || null, message: this.testMessage || null
+      vehicleId: this.selectedVehicleId, startUtc: this.bookingStart(this.testDriveDate, this.testDriveTime),
+      customerName: this.customerName, customerPhone: this.customerPhone,
+      customerEmail: this.customerEmail || null, message: this.customerMessage || null
     }).subscribe({
-      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.'); this.testDriveDateTime = ''; },
+      next: () => { this.bookingBusy = false; this.bookingNotice = this.tr('Ihre Anfrage wurde übermittelt. Wir bestätigen den Termin telefonisch.'); this.resetCustomer(); this.testDriveDate = ''; },
       error: err => { this.bookingBusy = false; this.bookingError = errorText(err); }
     });
+  }
+
+  private resetCustomer(): void {
+    this.customerName = ''; this.customerPhone = ''; this.customerEmail = ''; this.customerMessage = '';
   }
 
   activeView: 'site' | 'admin' = 'site';
