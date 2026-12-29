@@ -30,8 +30,8 @@ body{background:#f4f7fa;color:#101d2b;font-family:Arial,Helvetica,sans-serif}
 .button-blue:hover{background:#087eae}
 .button-dark{background:#0b1726;color:white}
 .hero{height:390px;min-height:390px;max-height:520px;background:#101d2b;position:relative;overflow:hidden}
-.hero-photo{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90');background-size:cover;background-position:center 58%;transform:scaleX(-1)}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,29,.92) 0%,rgba(7,17,29,.78) 40%,rgba(7,17,29,.1) 100%)}
+.hero-photo{position:absolute;inset:0;background-image:url('https://image-cdn.hypb.st/https%3A%2F%2Fhypebeast.com%2Fimage%2F2022%2F01%2F2008-alfa-romeo-8c-competizione-bring-a-trailer-auction-italian-modern-classic-supercar-0.jpg?cbr=1&fit=max&q=90&w=1600');background-size:cover;background-position:center 57%;transform:none}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,17,29,.94) 0%,rgba(7,17,29,.82) 37%,rgba(7,17,29,.34) 67%,rgba(7,17,29,.08) 100%)}
 .hero-copy{position:relative;z-index:1;padding:47px 4.2%;max-width:700px}
 .hero-kicker{font-size:10px;letter-spacing:2.5px;color:#65d0f5;font-weight:800}
 .hero h1{font:800 clamp(36px,4.4vw,58px)/1.04 Arial,sans-serif;letter-spacing:-1.8px;margin:22px 0 14px;color:white}
@@ -113,3 +113,37 @@ body{background:#f4f7fa;color:#101d2b;font-family:Arial,Helvetica,sans-serif}
 .footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:10px;color:#a9b7c5}
 .footer-bottom a{color:#dce6ef}
 @media(max-width:680px){.site-footer{display:flex;flex-direction:column;align-items:stretch}.footer-bottom{display:flex;flex-direction:column;align-items:flex-start}.booking-fields{grid-template-columns:1fr}.hero-photo{background-position:62% center!important}.hero-overlay{background:linear-gradient(90deg,rgba(7,17,29,.92),rgba(7,17,29,.45))!important}}
+
+/* Booking forms and location footer */
+.booking-card{min-height:unset}
+.booking-content{max-width:none;display:flex;flex-direction:column;align-items:stretch}
+.booking-content label{display:block;width:100%;margin:7px 0}
+.booking-content input,.booking-content select,.booking-content textarea{width:100%;max-width:none;min-height:39px;border:1px solid #d6e0e8;border-radius:4px;padding:9px 10px;background:#fff;color:#1a2a3b;font:12px Arial,sans-serif}
+.booking-content textarea{resize:vertical;min-height:54px}
+.booking-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.booking-content .button{align-self:flex-start;margin-top:12px}
+.booking-feedback{padding:12px 16px;border-radius:5px;font-size:12px;margin:0 auto 12px;max-width:700px}
+.booking-feedback.success{background:#e5f7ed;color:#17633b}
+.booking-feedback.error{background:#fff0ed;color:#a43b2d}
+.no-vehicles{font-size:11px!important;color:#ffdc9d!important}
+.site-footer{display:grid;grid-template-columns:1.1fr .9fr 1.2fr;gap:25px;padding:24px 4% 0;align-items:center}
+.footer-company{display:flex;flex-direction:column;gap:6px;font-size:11px;color:#d6e0e9;line-height:1.5}
+.footer-company strong{font-size:22px;color:#fff;font-style:italic}
+.footer-company em{color:#079bd4}
+.footer-company a{color:#d6e0e9}
+.footer-hours h3{font-size:14px;margin:0 0 8px}
+.footer-hours p{font-size:11px;line-height:1.65;color:#d6e0e9;margin:0}
+.footer-map{position:relative;height:115px;overflow:hidden;border-radius:5px;background:#e6edf3}
+.footer-map iframe{width:100%;height:100%;border:0}
+.footer-map>a{position:absolute;right:9px;bottom:9px;background:#079bd4;color:white;padding:8px 12px;border-radius:4px;font-size:10px;font-weight:800}
+.footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff30;padding:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.footer-bottom span,.footer-bottom a{font-size:10px;color:#a9b7c5}
+.footer-bottom a:hover{color:#fff}
+.footer-bottom .footer-admin{color:#fff}
+@media(max-width:680px){
+ .site-footer{grid-template-columns:1fr 1fr;gap:18px;padding-top:25px}
+ .footer-map{grid-column:1/-1;height:150px}
+ .footer-bottom{grid-column:1/-1;align-items:flex-start;flex-direction:column}
+ .booking-fields{grid-template-columns:1fr}
+ .booking-content .button{width:100%}
+}
